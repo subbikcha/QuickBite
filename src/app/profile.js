@@ -50,9 +50,9 @@ export default function ProfileScreen() {
   const addRewards = async () => {
     setBusy(true);
     try {
-      const res = await axios.post(`${BASE}:8081/users/u1/rewards`, { points: 50 });
+      const res = await axios.post(`${BASE}:8081/users/u1/rewards`, { points: 5 });
       setUser(res.data);
-      Alert.alert('Points Added', '+50 reward points!');
+      Alert.alert('Points Added', '+50 reward points! (5 pts sent × 10)');
     } catch { Alert.alert('Error', 'Could not add points.'); }
     finally { setBusy(false); }
   };
