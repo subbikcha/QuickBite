@@ -52,7 +52,7 @@ export default function ProfileScreen() {
     try {
       const res = await axios.post(`${BASE}:8081/users/u1/rewards`, { points: 50 });
       setUser(res.data);
-      Alert.alert('Points Added', '+50 reward points!');
+      Alert.alert('Points Added', '+500 reward points!');
     } catch { Alert.alert('Error', 'Could not add points.'); }
     finally { setBusy(false); }
   };
@@ -70,8 +70,8 @@ export default function ProfileScreen() {
   if (loading) return <View style={styles.centered}><ActivityIndicator size="large" color="#FF6B35" /></View>;
 
   const initials = (user?.userName || '?').slice(0, 2).toUpperCase();
-  const walletBalance = user?.walletBalance || 0;
-  const premiumUnlockEligible = walletBalance >= 500;
+  const walletCredit = user?.walletCredit || 0;
+  const premiumUnlockEligible = walletCredit >= 500;
 
   return (
     <SafeAreaView style={styles.safe}>
@@ -111,11 +111,11 @@ export default function ProfileScreen() {
                 )}
               </View>
               <View style={styles.statCard}>
-                <Text style={styles.statValue}>₹{walletBalance.toFixed(0)}</Text>
+                <Text style={styles.statValue}>₹{walletCredit.toFixed(0)}</Text>
                 <Text style={styles.statLabel}>Wallet Balance</Text>
                 {premiumUnlockEligible
                   ? <Text style={[styles.statHint, { color: '#7C3AED' }]}>💳 Unlocks premium restaurants</Text>
-                  : <Text style={styles.statHint}>₹{(500 - walletBalance).toFixed(0)} more to unlock premium</Text>}
+                  : <Text style={styles.statHint}>₹{(500 - walletCredit).toFixed(0)} more to unlock premium</Text>}
               </View>
             </View>
 
@@ -177,7 +177,7 @@ export default function ProfileScreen() {
                 <View style={[styles.miniTier, { backgroundColor: c.bg, borderColor: c.border }]}>
                   <Text style={[styles.miniTierText, { color: c.text }]}>{u.tier?.toUpperCase()}</Text>
                 </View>
-                <Text style={styles.pointsText}>⭐ {u.rewardPoints} · ₹{u.walletBalance?.toFixed(0) ?? 0}</Text>
+                <Text style={styles.pointsText}>⭐ {u.rewardPoints} · ₹{u.walletCredit?.toFixed(0) ?? 0}</Text>
               </View>
             </View>
           );
