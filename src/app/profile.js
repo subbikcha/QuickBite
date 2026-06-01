@@ -70,7 +70,7 @@ export default function ProfileScreen() {
   if (loading) return <View style={styles.centered}><ActivityIndicator size="large" color="#FF6B35" /></View>;
 
   const initials = (user?.userName || '?').slice(0, 2).toUpperCase();
-  const walletBalance = user?.walletBalance || 0;
+  const walletBalance = user?.walletCredit || 0;
   const premiumUnlockEligible = walletBalance >= 500;
 
   return (
@@ -177,7 +177,7 @@ export default function ProfileScreen() {
                 <View style={[styles.miniTier, { backgroundColor: c.bg, borderColor: c.border }]}>
                   <Text style={[styles.miniTierText, { color: c.text }]}>{u.tier?.toUpperCase()}</Text>
                 </View>
-                <Text style={styles.pointsText}>⭐ {u.rewardPoints} · ₹{u.walletBalance?.toFixed(0) ?? 0}</Text>
+                <Text style={styles.pointsText}>⭐ {u.rewardPoints} · ₹{u.walletCredit?.toFixed(0) ?? 0}</Text>
               </View>
             </View>
           );
