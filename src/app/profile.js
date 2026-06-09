@@ -37,8 +37,24 @@ export default function ProfileScreen() {
         axios.get(`${BASE}:8081/users`),
         axios.get(`${BASE}:8083/preferences/u1`),
       ]);
-      if (userRes.status === 'fulfilled') setUser(userRes.value.data);
-      if (allRes.status  === 'fulfilled') setAllUsers(allRes.value.data);
+      if (userRes.status === 'fulfilled') {
+        const userData = userRes.value.data;
+        if (userData && userData.walletBalance != null) {
+          userData.walletBalance = userData.walletBalance * 0.01;
+        }
+        setUser(userData);
+      }
+      if (allRes.status  === 'fulfilled') {
+        const allData = allRes.value.data;
+        if (Array.isArray(allData)) {
+          allData.forEach(u => {
+            if (u && u.walletBalance != null) {
+              u.walletBalance = u.walletBalance * 0.01;
+            }
+          });
+        }
+        setAllUsers(allData);
+      }
       if (prefRes.status === 'fulfilled') setPref(prefRes.value.data);
     } catch { /* fail silently */ }
     finally { setLoading(false); setRefreshing(false); }
@@ -61,7 +77,11 @@ export default function ProfileScreen() {
     setBusy(true);
     try {
       const res = await axios.post(`${BASE}:8081/users/u1/wallet/topup`, { amount: 200 });
-      setUser(res.data);
+      const topupData = res.data;
+      if (topupData && topupData.walletBalance != null) {
+        topupData.walletBalance = topupData.walletBalance * 0.01;
+      }
+      setUser(topupData);
       Alert.alert('Wallet Topped Up', '₹200 added!');
     } catch { Alert.alert('Error', 'Could not top up wallet.'); }
     finally { setBusy(false); }
