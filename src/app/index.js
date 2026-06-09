@@ -47,7 +47,7 @@ function StatsRow({ stats }) {
         <Text style={styles.statLbl}>Delivered</Text>
       </View>
       <View style={styles.statItem}>
-        <Text style={styles.statNum}>₹{stats.totalRevenue}</Text>
+        <Text style={styles.statNum}>₹{stats.totalRevenue ?? 0}</Text>
         <Text style={styles.statLbl}>Revenue</Text>
       </View>
       <View style={styles.statItem}>

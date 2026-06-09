@@ -69,11 +69,11 @@ export default function RecommendationsScreen() {
         {stats && (
           <View style={styles.statsRow}>
             <View style={styles.statItem}>
-              <Text style={styles.statNum}>{stats.totalRecommendations}</Text>
+              <Text style={styles.statNum}>{stats.totalRecommendations ?? 0}</Text>
               <Text style={styles.statLbl}>Total Recs</Text>
             </View>
             <View style={styles.statItem}>
-              <Text style={[styles.statNum, { color: '#F59E0B' }]}>{stats.premiumRecommendations}</Text>
+              <Text style={[styles.statNum, { color: '#F59E0B' }]}>{stats.premiumRecommendations ?? 0}</Text>
               <Text style={styles.statLbl}>Premium</Text>
             </View>
             <View style={styles.statItem}>
