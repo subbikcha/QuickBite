@@ -70,7 +70,7 @@ export default function ProfileScreen() {
   if (loading) return <View style={styles.centered}><ActivityIndicator size="large" color="#FF6B35" /></View>;
 
   const initials = (user?.userName || '?').slice(0, 2).toUpperCase();
-  const walletBalance = user?.walletBalance || 0;
+  const walletBalance = user?.walletBalance != null ? user.walletBalance / 100 : 0;
   const premiumUnlockEligible = walletBalance >= 500;
 
   return (
@@ -104,9 +104,9 @@ export default function ProfileScreen() {
             {/* Wallet + rewards stats */}
             <View style={styles.statsRow}>
               <View style={styles.statCard}>
-                <Text style={styles.statValue}>⭐ {user.rewardPoints}</Text>
+                <Text style={styles.statValue}>⭐ {user.loyaltyPoints}</Text>
                 <Text style={styles.statLabel}>Reward Points</Text>
-                {user.rewardPoints >= 100 && (
+                {user.loyaltyPoints >= 100 && (
                   <Text style={styles.statHint}>Qualifies for ₹50 order discount</Text>
                 )}
               </View>
@@ -177,7 +177,7 @@ export default function ProfileScreen() {
                 <View style={[styles.miniTier, { backgroundColor: c.bg, borderColor: c.border }]}>
                   <Text style={[styles.miniTierText, { color: c.text }]}>{u.tier?.toUpperCase()}</Text>
                 </View>
-                <Text style={styles.pointsText}>⭐ {u.rewardPoints} · ₹{u.walletBalance?.toFixed(0) ?? 0}</Text>
+                <Text style={styles.pointsText}>⭐ {u.loyaltyPoints} · ₹{u.walletBalance != null ? (u.walletBalance / 100).toFixed(0) : 0}</Text>
               </View>
             </View>
           );
